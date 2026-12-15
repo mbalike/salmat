@@ -110,6 +110,9 @@ return [
     |
     */
 
+    // Where website enquiries are delivered.
+    'contact_address' => env('MAIL_CONTACT_ADDRESS', 'relations@salmartdiplomatic.com'),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),

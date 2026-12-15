@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CallRequestController;
+use App\Http\Controllers\ContactController;
 use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +11,9 @@ Route::get('/', fn() => view('index'));
 // Main pages
 Route::get('/about', fn() => view('about'));
 Route::get('/contact', fn() => view('contact'));
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 Route::get('/why', fn() => view('why'));
 Route::get('/how-we-work', fn() => view('how-we-work'));
 Route::get('/industries', fn() => view('industries'));
@@ -16,6 +21,11 @@ Route::get('/standards', fn() => view('standards'));
 Route::get('/storytelling', fn() => view('storytelling'));
 Route::get('/city-visitors-guide', fn() => view('city-visitors-guide'));
 Route::get('/bluediplomats', fn() => view('bluediplomats'));
+
+// Footer discovery call request
+Route::post('/request-call', [CallRequestController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('call-request.store');
 
 // Services
 Route::get('/services', fn() => view('services'));

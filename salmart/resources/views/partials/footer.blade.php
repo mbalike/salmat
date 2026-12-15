@@ -76,11 +76,16 @@
       <div class="footer-cta">
         <h3>Let us design, manage, and elevate your next destination experience.</h3>
         <p>Share your email and we'll respond with a quick discovery call.</p>
-        <form class="subscribe" action="#" method="post">
+        <form class="subscribe" id="call-request" action="{{ route('call-request.store') }}" method="post">
           @csrf
-          <input type="email" name="email" placeholder="Enter email" aria-label="Email address" required />
+          <input type="email" name="email" value="{{ $errors->callRequest->any() ? old('email') : '' }}" placeholder="Enter email" aria-label="Email address" required />
           <button type="submit">Request</button>
         </form>
+        @if (session('call_request_sent'))
+          <p class="subscribe-note" role="status">Thank you. Your request has been sent.</p>
+        @elseif ($errors->callRequest->any())
+          <p class="subscribe-note" role="alert">{{ $errors->callRequest->first('email') }}</p>
+        @endif
       </div>
     </div>
   </div>

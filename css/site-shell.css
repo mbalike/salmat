@@ -217,6 +217,7 @@ header nav a.is-active::after{
 .site-footer .subscribe{display:flex;align-items:stretch;border-radius:4px;overflow:hidden;max-width:640px}
 .site-footer .subscribe input{flex:1;border:none;outline:none;padding:18px 18px;font-size:14px}
 .site-footer .subscribe button{border:none;background:var(--brand);color:#fff;font-weight:700;padding:0 34px}
+.site-footer .footer-cta .subscribe-note{margin:12px 0 0;color:#fff !important}
 
 .site-footer .footer-bottom{padding:18px 40px 30px;text-align:center;font-size:13px}
 

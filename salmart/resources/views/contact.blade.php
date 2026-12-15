@@ -75,24 +75,35 @@
 
         <aside class="c-right" aria-label="Contact form">
           <div class="c-form-card">
-            <form class="c-form" action="#" method="post">
+            @php($old = fn ($field) => $errors->contact->any() ? old($field) : '')
+            <form class="c-form" id="contact-form" action="{{ route('contact.store') }}" method="post">
+              @csrf
+              @if (session('contact_sent'))
+                <p class="c-form-note" role="status">Thank you. Your message has been sent.</p>
+              @elseif ($errors->contact->any())
+                <div class="c-form-note is-error" role="alert">
+                  @foreach ($errors->contact->all() as $error)
+                    <p>{{ $error }}</p>
+                  @endforeach
+                </div>
+              @endif
               <div>
                 <label class="sr-only" for="name">Your Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your Name" required />
+                <input id="name" name="name" type="text" value="{{ $old('name') }}" autocomplete="name" placeholder="Your Name" required />
               </div>
               <div>
                 <label class="sr-only" for="email">Your Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" placeholder="Your Email" required />
+                <input id="email" name="email" type="email" value="{{ $old('email') }}" autocomplete="email" placeholder="Your Email" required />
               </div>
 
               <div class="row">
                 <div>
                   <label class="sr-only" for="phone">Phone</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone Number" />
+                  <input id="phone" name="phone" type="tel" value="{{ $old('phone') }}" autocomplete="tel" placeholder="Phone Number" />
                 </div>
                 <div>
                   <label class="sr-only" for="company">Company</label>
-                  <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company / Organization" />
+                  <input id="company" name="company" type="text" value="{{ $old('company') }}" autocomplete="organization" placeholder="Company / Organization" />
                 </div>
               </div>
 
@@ -100,29 +111,29 @@
                 <div>
                   <label class="sr-only" for="interest">Service interested in</label>
                   <select id="interest" name="interest">
-                    <option value="" selected>Service interested in</option>
-                    <option>Event Management Services</option>
-                    <option>Branding &amp; Venue Transformation</option>
-                    <option>Conference Support &amp; Coverage</option>
-                    <option>MICE Services</option>
-                    <option>Cruise Line Services</option>
-                    <option>Other</option>
+                    <option value="">Service interested in</option>
+                    <option @selected($old('interest') === 'Event Management Services')>Event Management Services</option>
+                    <option @selected($old('interest') === 'Branding & Venue Transformation')>Branding &amp; Venue Transformation</option>
+                    <option @selected($old('interest') === 'Conference Support & Coverage')>Conference Support &amp; Coverage</option>
+                    <option @selected($old('interest') === 'MICE Services')>MICE Services</option>
+                    <option @selected($old('interest') === 'Cruise Line Services')>Cruise Line Services</option>
+                    <option @selected($old('interest') === 'Other')>Other</option>
                   </select>
                 </div>
                 <div>
                   <label class="sr-only" for="date">Preferred date</label>
-                  <input id="date" name="date" type="date" placeholder="Preferred date" />
+                  <input id="date" name="date" type="date" value="{{ $old('date') }}" placeholder="Preferred date" />
                 </div>
               </div>
 
               <div>
                 <label class="sr-only" for="subject">Your Subject</label>
-                <input id="subject" name="subject" type="text" placeholder="Your Subject" />
+                <input id="subject" name="subject" type="text" value="{{ $old('subject') }}" placeholder="Your Subject" />
               </div>
 
               <div>
                 <label class="sr-only" for="message">Your Message</label>
-                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                <textarea id="message" name="message" placeholder="Your Message" required>{{ $old('message') }}</textarea>
               </div>
               <button type="submit">Send Message</button>
             </form>

@@ -74,6 +74,8 @@
 
     .c-form button{justify-self:start;background:var(--c-brand);color:#fff;border:1px solid var(--c-brand);padding:16px 22px;min-width:220px;font-weight:900;cursor:pointer}
     .c-form button:hover{filter:saturate(1.05)}
+    .c-form-note{margin:0;padding:14px 16px;border-left:4px solid var(--c-brand);background:rgba(117,191,83,.12)}
+    .c-form-note.is-error{border-left-color:#b42318;background:rgba(180,35,24,.08)}
 
     .c-meta{margin-top:18px;color:var(--c-muted);font-size:14px;line-height:1.7}
     .c-meta a{color:inherit;text-decoration:none}
