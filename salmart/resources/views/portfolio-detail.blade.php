@@ -7,7 +7,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/portfolio-shell.css') }}" />
-<link rel="stylesheet" href="{{ asset('css/portfolio-detail.css') }}" />
+<link rel="stylesheet" href="{{ asset('css/portfolio-detail.css') }}?v={{ @filemtime(public_path('css/portfolio-detail.css')) }}" />
 @endpush
 
 @section('content')
@@ -90,9 +90,9 @@
         <div class="pd-block" aria-label="Brands and partners">
           <h3>Brands / Partners Covered</h3>
           @if (filled($event->partner_logos))
-          <div class="pd-logos">
+          <div class="pd-logos" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px;">
             @foreach ($event->partner_logos as $logo)
-            <img src="{{ asset($logo) }}" alt="{{ $event->title }} brand or partner logo {{ $loop->iteration }}" loading="lazy" decoding="async" />
+            <img src="{{ asset($logo) }}" alt="{{ $event->title }} brand or partner logo {{ $loop->iteration }}" loading="lazy" decoding="async" style="height:72px;width:auto;max-width:160px;object-fit:contain;border-radius:6px;" />
             @endforeach
           </div>
           @endif
@@ -147,5 +147,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/portfolio-detail.js') }}"></script>
+<script src="{{ asset('js/portfolio-detail.js') }}?v={{ @filemtime(public_path('js/portfolio-detail.js')) }}"></script>
 @endpush

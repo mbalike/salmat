@@ -6,7 +6,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/portfolio-shell.css') }}" />
-<link rel="stylesheet" href="{{ asset('css/portfolio-detail.css') }}" />
+<link rel="stylesheet" href="{{ asset('css/portfolio-detail.css') }}?v={{ @filemtime(public_path('css/portfolio-detail.css')) }}" />
 @endpush
 
 @section('content')
@@ -139,5 +139,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/portfolio-detail.js') }}"></script>
+<script src="{{ asset('js/portfolio-detail.js') }}?v={{ @filemtime(public_path('js/portfolio-detail.js')) }}"></script>
 @endpush

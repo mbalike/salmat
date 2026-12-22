@@ -146,7 +146,3 @@
 .pd-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;background:#0b1f3a;color:#fff;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(2,6,15,.3);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:9100}
 .pd-toast.is-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .pd-toast a{color:#8bd46c;font-weight:800;white-space:nowrap}
-
-/* Brand and partner logos */
-.pd-logos{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:12px}
-.pd-logos img{height:72px;width:auto;max-width:160px;object-fit:contain;border-radius:6px}

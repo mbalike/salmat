@@ -171,6 +171,18 @@ class EventAdminTest extends TestCase
             ->assertDontSee('Event Experience');
     }
 
+    public function test_event_pages_load_fresh_styles_and_scripts_after_changes(): void
+    {
+        $this->makeEvent();
+
+        foreach (['/portfolio-detail-blue-economy-summit-2026', '/portfolio-detail-marcosio-2025'] as $page) {
+            $this->get($page)
+                ->assertOk()
+                ->assertSee('css/portfolio-detail.css?v='.filemtime(public_path('css/portfolio-detail.css')), false)
+                ->assertSee('js/portfolio-detail.js?v='.filemtime(public_path('js/portfolio-detail.js')), false);
+        }
+    }
+
     public function test_the_existing_event_pages_are_untouched(): void
     {
         $this->get('/portfolio-detail-marcosio-2025')
