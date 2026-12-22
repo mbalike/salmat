@@ -169,6 +169,27 @@ class EventAdminTest extends TestCase
         ));
     }
 
+    public function test_the_home_page_lists_events_newest_first(): void
+    {
+        $this->makeEvent(['title' => 'Older Summit', 'slug' => 'older-summit', 'start_date' => '2025-06-01', 'end_date' => null]);
+        $this->makeEvent(['title' => 'Newest Summit', 'slug' => 'newest-summit', 'start_date' => '2026-11-01', 'end_date' => null]);
+        $this->makeEvent(['title' => 'Middle Summit', 'slug' => 'middle-summit', 'start_date' => '2026-03-01', 'end_date' => null]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder([
+                '/portfolio-detail-newest-summit',
+                '/portfolio-detail-middle-summit',
+                '/portfolio-detail-older-summit',
+                '/portfolio-detail-alc-2024-fft',
+                '/portfolio-detail-kiost-delegation',
+                '/portfolio-detail-marcosio-2025',
+                '/portfolio-detail-row-2025',
+                '/portfolio-detail-ijuka-omuka-2024',
+                '/portfolio-detail-far4vibe-2024',
+            ], false);
+    }
+
     public function test_the_sitemap_includes_new_events(): void
     {
         $this->makeEvent();

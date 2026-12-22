@@ -6,7 +6,7 @@ use App\Models\Event;
 use Illuminate\Support\Facades\Route;
 
 // Home
-Route::get('/', fn() => view('index'));
+Route::get('/', fn() => view('index', ['events' => Event::newestFirst()->get()]));
 
 // Main pages
 Route::get('/about', fn() => view('about'));

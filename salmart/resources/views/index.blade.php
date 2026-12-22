@@ -293,33 +293,29 @@
       <div class="dept-slider-area" aria-label="Portfolio highlights">
         <div class="dept-carousel" role="region" aria-label="Portfolio highlights carousel">
           <div class="dept-track" data-dept-track tabindex="0">
+            {{-- Events added in the admin, newest first, ahead of the hand-built pages below. --}}
+            @foreach ($events as $event)
+            <a class="dept-slide" href="/portfolio-detail-{{ $event->slug }}" aria-label="Open portfolio detail: {{ $event->title }}" style="--dept-bg:url('{{ asset($event->cover_image) }}')">
+              <div class="dept-place-meta">
+                <span class="dept-place-kicker">Event • {{ $event->start_date->year }}</span>
+                <div class="dept-place-title">{{ $event->title }}</div>
+              </div>
+              <span class="dept-place-action" aria-hidden="true">↗</span>
+            </a>
+
+            @endforeach
+            {{-- Hand-built event pages, newest first. --}}
             <a class="dept-slide" href="/portfolio-detail-alc-2024-fft" aria-label="Open portfolio detail: ALC 2025 and 10th FFT Anniversary" style="--dept-bg:url('{{ asset('img/events/alc (1).jpeg') }}')">
               <div class="dept-place-meta">
-                <span class="dept-place-kicker">Event • 2024</span>
+                <span class="dept-place-kicker">Event • 2025</span>
                 <div class="dept-place-title">ALC 2025 &amp; 10th FFT Anniversary</div>
-              </div>
-              <span class="dept-place-action" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="dept-slide" href="/portfolio-detail-far4vibe-2024" aria-label="Open portfolio detail: 3rd FAR4ViBE Conference 2024" style="--dept-bg:url('{{ asset('img/events/FAR4VIBE (2).jpeg') }}')">
-              <div class="dept-place-meta">
-                <span class="dept-place-kicker">Event • 2024</span>
-                <div class="dept-place-title">3rd FAR4ViBE Conference 2024</div>
-              </div>
-              <span class="dept-place-action" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="dept-slide" href="/portfolio-detail-ijuka-omuka-2024" aria-label="Open portfolio detail: Ijuka Omuka Festival 2024" style="--dept-bg:url('{{ asset('img/events/ijuka (1).jpeg') }}')">
-              <div class="dept-place-meta">
-                <span class="dept-place-kicker">Event • 2024</span>
-                <div class="dept-place-title">Ijuka Omuka Festival 2024</div>
               </div>
               <span class="dept-place-action" aria-hidden="true">↗</span>
             </a>
 
             <a class="dept-slide" href="/portfolio-detail-kiost-delegation" aria-label="Open portfolio detail: Korean Delegation Visit to Tanzania" style="--dept-bg:url('{{ asset('img/events/korea-1.jpeg') }}')">
               <div class="dept-place-meta">
-                <span class="dept-place-kicker">Event • 2024</span>
+                <span class="dept-place-kicker">Event • 2025</span>
                 <div class="dept-place-title">Korean Delegation Visit to Tanzania</div>
               </div>
               <span class="dept-place-action" aria-hidden="true">↗</span>
@@ -337,6 +333,22 @@
               <div class="dept-place-meta">
                 <span class="dept-place-kicker">Event • 2025</span>
                 <div class="dept-place-title">Regenerative Ocean Week (ROW) 2025</div>
+              </div>
+              <span class="dept-place-action" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="dept-slide" href="/portfolio-detail-ijuka-omuka-2024" aria-label="Open portfolio detail: Ijuka Omuka Festival 2024" style="--dept-bg:url('{{ asset('img/events/ijuka (1).jpeg') }}')">
+              <div class="dept-place-meta">
+                <span class="dept-place-kicker">Event • 2024</span>
+                <div class="dept-place-title">Ijuka Omuka Festival 2024</div>
+              </div>
+              <span class="dept-place-action" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="dept-slide" href="/portfolio-detail-far4vibe-2024" aria-label="Open portfolio detail: 3rd FAR4ViBE Conference 2024" style="--dept-bg:url('{{ asset('img/events/FAR4VIBE (2).jpeg') }}')">
+              <div class="dept-place-meta">
+                <span class="dept-place-kicker">Event • 2024</span>
+                <div class="dept-place-title">3rd FAR4ViBE Conference 2024</div>
               </div>
               <span class="dept-place-action" aria-hidden="true">↗</span>
             </a>
