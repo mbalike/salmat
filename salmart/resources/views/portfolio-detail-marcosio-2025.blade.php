@@ -80,10 +80,6 @@
           <h3>Impact</h3>
           <p>Enhanced regional cooperation and knowledge exchange, strengthening fisheries governance and research linkages across the Indian Ocean community.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

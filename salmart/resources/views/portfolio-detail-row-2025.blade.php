@@ -76,10 +76,6 @@
           <h3>Impact</h3>
           <p>Established ROW as a pioneering international platform for blue economy collaboration, strengthening Tanzania’s position as a hub for ocean innovation and partnership.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

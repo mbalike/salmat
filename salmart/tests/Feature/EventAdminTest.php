@@ -102,6 +102,38 @@ class EventAdminTest extends TestCase
         Storage::disk('site')->assertExists($event->gallery[0]);
     }
 
+    public function test_an_admin_can_upload_brand_and_partner_logos(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(CreateEvent::class)
+            ->fillForm(array_merge($this->formData(), [
+                'partner_logos' => [UploadedFile::fake()->image('tafiri.png'), UploadedFile::fake()->image('iucn.png')],
+            ]))
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $event = Event::sole();
+
+        $this->assertCount(2, $event->partner_logos);
+        Storage::disk('site')->assertExists($event->partner_logos[0]);
+
+        $this->get('/portfolio-detail-blue-economy-summit-2026')
+            ->assertOk()
+            ->assertSee('Brands / Partners Covered')
+            ->assertSee(asset($event->partner_logos[0]), false)
+            ->assertSee(asset($event->partner_logos[1]), false);
+    }
+
+    public function test_the_partners_section_is_hidden_without_partners_or_logos(): void
+    {
+        $this->makeEvent(['partners' => null, 'partner_logos' => null]);
+
+        $this->get('/portfolio-detail-blue-economy-summit-2026')
+            ->assertOk()
+            ->assertDontSee('Brands / Partners Covered');
+    }
+
     public function test_required_fields_and_taken_web_addresses_are_rejected(): void
     {
         $this->actingAs(User::factory()->create());
@@ -239,5 +271,25 @@ class EventAdminTest extends TestCase
         $event->delete();
         $disk->assertMissing($kept);
         $disk->assertExists($original);
+    }
+
+    public function test_removing_partner_logos_deletes_the_uploads(): void
+    {
+        $disk = Storage::disk('site');
+        $kept = Event::UPLOAD_DIRECTORY.'/logo-kept.png';
+        $removed = Event::UPLOAD_DIRECTORY.'/logo-removed.png';
+
+        foreach ([$kept, $removed] as $path) {
+            $disk->put($path, 'logo');
+        }
+
+        $event = $this->makeEvent(['partner_logos' => [$kept, $removed]]);
+
+        $event->update(['partner_logos' => [$kept]]);
+        $disk->assertMissing($removed);
+        $disk->assertExists($kept);
+
+        $event->delete();
+        $disk->assertMissing($kept);
     }
 }

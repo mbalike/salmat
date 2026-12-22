@@ -2,6 +2,88 @@
   function qs(sel, root) { return (root || document).querySelector(sel); }
   function qsa(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
 
+  function pageTitle() {
+    var h = qs('h1.inner-hero-title') || qs('h1');
+    return h ? h.textContent.trim() : document.title;
+  }
+
+  function whatsappShareUrl() {
+    return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(pageTitle() + '\n' + location.href);
+  }
+
+  /* ── Share notice ───────────────────────────────────────── */
+  var toastTimer = null;
+  function showToast(message, linkText, linkHref) {
+    var toast = qs('.pd-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'pd-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    if (linkText) {
+      var link = document.createElement('a');
+      link.href = linkHref;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = linkText;
+      toast.appendChild(document.createTextNode(' '));
+      toast.appendChild(link);
+    }
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 8000);
+  }
+
+  /* Copies during the click itself, and works on plain http where navigator.clipboard is missing. */
+  function copyText(text) {
+    if (execCopy(text)) return Promise.resolve(true);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+
+  function execCopy(text) {
+    var field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    document.body.appendChild(field);
+    field.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+    document.body.removeChild(field);
+    return copied;
+  }
+
+  /*
+   * Instagram has no web address that shares a link, so phones get the system share
+   * sheet (which lists Instagram), and computers copy the link and offer to open Instagram.
+   */
+  function shareToInstagram() {
+    var url = location.href;
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
+    if (touch && navigator.share) {
+      navigator.share({ title: pageTitle(), url: url }).catch(function () {});
+      return;
+    }
+
+    copyText(url).then(function (copied) {
+      showToast(
+        copied
+          ? 'Link copied. Paste it into your Instagram post, story or message.'
+          : 'Copy this link to share on Instagram: ' + url,
+        'Open Instagram',
+        'https://www.instagram.com/'
+      );
+    });
+  }
+
   /* ── Build full-screen gallery viewer DOM ──────────────── */
   function buildViewer() {
     var el = document.createElement('div');
@@ -101,7 +183,6 @@
       return h ? h.textContent.trim() : document.title;
     }());
 
-    var igSvgInner = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm4.5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm6.2-2.3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>';
 
     /* Build thumbnail strip */
     images.forEach(function (item, idx) {
@@ -138,8 +219,7 @@
       lb.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       qs('.pd-lb-close', lb).focus();
-      var text = encodeURIComponent(galleryTitle + '\n' + location.href);
-      waLink.href = 'https://wa.me/?text=' + text;
+      waLink.href = whatsappShareUrl();
     }
 
     function close() {
@@ -182,15 +262,11 @@
       }
     });
 
-    /* Instagram = copy link */
     igLink.addEventListener('click', function (e) {
       e.preventDefault();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(location.href).then(function () {
-          igLink.innerHTML = igSvgInner + ' Copied!';
-          setTimeout(function () { igLink.innerHTML = igSvgInner + ' Instagram'; }, 2000);
-        });
-      }
+      shareDrop.hidden = true;
+      shareBtn.setAttribute('aria-expanded', 'false');
+      shareToInstagram();
     });
 
     /* Keyboard */
@@ -204,33 +280,23 @@
 
   /* ── Page-level share links in pd-aside ────────────────── */
   function setupPageShare() {
-    var url   = location.href;
-    var h     = qs('h1.inner-hero-title') || qs('h1');
-    var title = h ? h.textContent.trim() : document.title;
-    var text  = encodeURIComponent(title + '\n' + url);
-
     qsa('a[data-share-wa]').forEach(function (a) {
-      a.href   = 'https://wa.me/?text=' + text;
+      a.href   = whatsappShareUrl();
       a.target = '_blank';
-      a.rel    = 'noreferrer';
+      a.rel    = 'noopener';
     });
 
     qsa('a[data-share-ig]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(function () {
-            var orig = a.innerHTML;
-            a.textContent = '\u2713 Copied';
-            setTimeout(function () { a.innerHTML = orig; }, 2000);
-          });
-        }
+        shareToInstagram();
       });
     });
   }
 
+  /* Share buttons first, so a problem in the photo viewer can't leave them dead. */
   document.addEventListener('DOMContentLoaded', function () {
-    setupViewer();
     setupPageShare();
+    setupViewer();
   });
 }());

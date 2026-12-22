@@ -770,6 +770,8 @@
     };
 
     const activeIndex = () => {
+      // A partly filled last page can't be scrolled to its own start, so the end of the track counts as the last page.
+      if(track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return pageCount() - 1;
       const step = getStep();
       const visible = visibleCount();
       const denom = Math.max(1, step * visible);

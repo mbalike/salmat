@@ -85,10 +85,6 @@
           <h3>Impact</h3>
           <p>Positioned Ijuka Omuka as a landmark regional celebration of culture, investment, and innovation, strengthening regional visibility and stakeholder participation.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

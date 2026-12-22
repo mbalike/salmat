@@ -63,6 +63,7 @@ class Event extends Model
         'experience',
         'impact',
         'partners',
+        'partner_logos',
         'event_category_id',
         'start_date',
         'end_date',
@@ -83,6 +84,7 @@ class Event extends Model
             'overview' => 'array',
             'services' => 'array',
             'partners' => 'array',
+            'partner_logos' => 'array',
             'start_date' => 'date',
             'end_date' => 'date',
         ];
@@ -91,14 +93,14 @@ class Event extends Model
     protected static function booted(): void
     {
         static::updated(function (Event $event) {
-            $before = array_merge([$event->getOriginal('cover_image')], $event->getOriginal('gallery') ?? []);
-            $after = array_merge([$event->cover_image], $event->gallery ?? []);
+            $before = array_merge([$event->getOriginal('cover_image')], $event->getOriginal('gallery') ?? [], $event->getOriginal('partner_logos') ?? []);
+            $after = array_merge([$event->cover_image], $event->gallery ?? [], $event->partner_logos ?? []);
 
             static::deleteUploads(array_diff($before, $after));
         });
 
         static::deleted(function (Event $event) {
-            static::deleteUploads(array_merge([$event->cover_image], $event->gallery ?? []));
+            static::deleteUploads(array_merge([$event->cover_image], $event->gallery ?? [], $event->partner_logos ?? []));
         });
     }
 

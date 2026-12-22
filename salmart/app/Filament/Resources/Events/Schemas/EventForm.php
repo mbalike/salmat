@@ -122,6 +122,14 @@ class EventForm
                             ->simple(TextInput::make('partner')->required()->maxLength(255))
                             ->defaultItems(0)
                             ->addActionLabel('Add brand or partner'),
+                        static::photoUpload('partner_logos')
+                            ->label('Brand / partner logos')
+                            ->helperText('Optional. Drag to reorder. Shown under Brands / Partners Covered on the event page. PNG with a transparent background looks best.')
+                            ->multiple()
+                            ->appendFiles()
+                            ->reorderable()
+                            ->panelLayout('grid')
+                            ->maxParallelUploads(3),
                     ]),
 
                 Section::make('Summary')

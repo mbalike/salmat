@@ -95,10 +95,6 @@
           <h3>Impact</h3>
           <p>Delivered a professionally hosted delegation experience aligned to diplomatic standards, supporting productive engagements and stakeholder confidence throughout the program.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

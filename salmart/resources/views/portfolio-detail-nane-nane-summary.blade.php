@@ -71,10 +71,6 @@
           <h3>Impact</h3>
           <p>Supported a well-executed, professional program experience that strengthened stakeholder engagement and amplified sector visibility during the celebration.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

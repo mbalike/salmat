@@ -86,14 +86,23 @@
         </div>
         @endif
 
-        @if (filled($event->partners))
+        @if (filled($event->partners) || filled($event->partner_logos))
         <div class="pd-block" aria-label="Brands and partners">
           <h3>Brands / Partners Covered</h3>
+          @if (filled($event->partner_logos))
+          <div class="pd-logos">
+            @foreach ($event->partner_logos as $logo)
+            <img src="{{ asset($logo) }}" alt="{{ $event->title }} brand or partner logo {{ $loop->iteration }}" loading="lazy" decoding="async" />
+            @endforeach
+          </div>
+          @endif
+          @if (filled($event->partners))
           <ul>
             @foreach ($event->partners as $partner)
             <li>{{ $partner }}</li>
             @endforeach
           </ul>
+          @endif
         </div>
         @endif
       </article>

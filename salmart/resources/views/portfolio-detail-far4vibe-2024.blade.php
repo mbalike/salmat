@@ -79,10 +79,6 @@
           <h3>Impact</h3>
           <p>Strengthened FAR4ViBE as a leading research and investment platform in African fisheries, boosting partner engagement and visibility.</p>
         </div>
-
-        <div class="pd-block" aria-label="Brands and partners">
-          <h3>Brands / Partners Covered</h3>
-        </div>
       </article>
 
       <aside class="pd-aside" aria-label="Portfolio summary">

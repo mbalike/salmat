@@ -79,7 +79,7 @@
       </svg>
       <strong>Consultation by appointment</strong>
     </div>
-    <a class="btn" href="#contact" style="text-decoration:none;display:inline-flex;align-items:center">Request a Proposal</a>
+    <a class="btn" href="https://wa.me/255699611093?text={{ rawurlencode("Hello Salmart, I'd like to request a proposal.") }}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Request a Proposal</a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
       <div class="bars"><span></span></div>
     </button>

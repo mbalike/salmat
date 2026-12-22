@@ -150,7 +150,7 @@
           </div>
         </div>
 
-        <a class="btn-solid" href="/contact" style="width:100%">Request a Proposal</a>
+        <a class="btn-solid" href="https://wa.me/255699611093?text={{ rawurlencode("Hello Salmart, I'd like to request a proposal.") }}" target="_blank" rel="noopener" style="width:100%">Request a Proposal</a>
         <div class="callout" style="margin-top:14px">
           <strong>Tell us what you’re planning</strong>
           <span>Share destination, dates, stakeholders, and objectives, Salmart Diplomatic will outline a delivery approach and next steps.</span>
